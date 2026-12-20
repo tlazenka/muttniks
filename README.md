@@ -2,7 +2,27 @@
 
 _a few things yoked together by violence_
 
-## 🦨 Muttniks: a direct manipulation faceted JSON explorer built on SQLite 🇮🇹
+## Swift package
+
+Includes macOS/iOS/Linux macros, and aims via:
+
+- `StateBlaster`: to help define states and transitions enforced _mostly_ at compile time through witnesses and, in authority modes, move-only `~Copyable`s
+- `Do`: to provide do-notation conveniences over `Result`
+- `ScopedUserDefaults`: to provide scoping and type conveniences for `UserDefaults`
+
+`swift test`
+
+_or_
+
+`docker compose run --rm swift-tests`
+
+_and_
+
+### Muttniks: a direct manipulation faceted JSON explorer built on SQLite
+
+| Scrub | Filter | Scrubap |
+| --- | --- | --- |
+| <img width="1206" height="2622" alt="Puzzola-1" src="https://github.com/user-attachments/assets/144f00a7-0f53-4c18-87e4-104b2cce862e" /> | <img width="1206" height="2622" alt="Puzzola-2" src="https://github.com/user-attachments/assets/4584aabb-0b60-4f52-9eb7-f757b2e8cb59" /> | <img width="1206" height="2622" alt="Puzzola-3" src="https://github.com/user-attachments/assets/b936a281-f299-483e-96ec-4abc3efd0400" /> |
 
 First, install [Docker](https://www.docker.com/get-started). Then, build the project with:
 
@@ -16,11 +36,11 @@ Oh! I'm terribly sorry, these instructions run the _other_ [project hosted here]
 
 _Then_, the choice is yours, sort of:
 
-### (macOS >= 26) && (Xcode >= 27)
+#### (macOS >= 26) && (Xcode >= 27)
 
 `cd Demos && brew install mint && mint run xcodegen && open MuttniksDemos.xcodeproj`
 
-### Linux || macOS
+#### Linux || macOS
 
 `docker compose run --rm earthquakes-cli "$.properties.mag >= 5"`
 
@@ -34,15 +54,7 @@ docker compose up feed-server -d && \
 
 This allows you to sign in on the iPhone app.
 
-### Screenshots
-
-| Scrub | Filter | Scrubap |
-| --- | --- | --- |
-| <img width="1206" height="2622" alt="Puzzola-1" src="https://github.com/user-attachments/assets/144f00a7-0f53-4c18-87e4-104b2cce862e" /> | <img width="1206" height="2622" alt="Puzzola-2" src="https://github.com/user-attachments/assets/4584aabb-0b60-4f52-9eb7-f757b2e8cb59" /> | <img width="1206" height="2622" alt="Puzzola-3" src="https://github.com/user-attachments/assets/b936a281-f299-483e-96ec-4abc3efd0400" /> |
-
-_Note: this is not Linux_
-
-## Muttniks Forever: an open source dapp to show you how we built Astro Ledger 
+### Muttniks Forever: an open source dapp to show you how we built Astro Ledger 
 
 [The original Muttniks](https://hackernoon.com/muttniks-an-open-source-dapp-to-show-you-how-we-built-astro-ledger-8a063b788d0b) has been upgraded in another direction, from Scala/Play! 2 to 3, and from single-page application to server-side rendered (yes, that is an upgrade, although interestingly Muttniks [initially had SSR support](https://github.com/tlazenka/muttniks/tree/v0.1/app/views) too via Twirl). An upgrade from another perspective came from removing Clojure in favor of a Scala monolith.
 
@@ -56,51 +68,3 @@ docker compose up app -d && \
 
 This waits until an OK response from the Play health endpoint and then opens home through Safari. Please note you'll need a browser with wallet support beyond this.
 
-[Blast to the past](https://hackernoon.com/muttniks-an-open-source-dapp-to-show-you-how-we-built-astro-ledger-8a063b788d0b)
-
-## Muttniks & Robin/StateBlaster: ???
-
-I'm simply going to post the `swift`/`gradle` commands here, because there's a good chance we're just going to try to get generative AI to traipse through the code anyway to try to summarize what's going on here, and then merge in the output. In the meantime:
-
-### Swift/macOS/iOS
-
-`swift test`
-
-`swift format . --recursive --in-place`
-
-(Code formatting. Serious stuff, thus #2 on the list)
-
-~`open ./DemoApps/OnboardingStick/OnboardingStick.xcodeproj/`~
-
-~`open ./DemoApps/OnboardingSwiftUI/OnboardingSwiftUI.xcodeproj/`~
-
-(I need to add `xcodegen` support for these)
-
-### Kotlin/Ktor/Android
-
-`rm -rf ~/.m2/repository/com/stateblaster/`
-`ls -al ~/.m2/repository/com/stateblaster`
-
-(Just to make sure we're publishing locally below)
-
-```
-./gradlew \
-  :witness-annotations:publishToMavenLocal \
-  :witness-runtime:publishToMavenLocal \
-  :witness-processor:publishToMavenLocal
-```
-  
-`ls -al ~/.m2/repository/com/stateblaster`
-  
-```
-cd examples/ktor-server && \
-  gradle clean run --no-daemon \
-      --refresh-dependencies
-```
-  
-```
-cd examples/android  && \
-  gradle clean assembleDebug \
-    --refresh-dependencies \
-    --no-daemon
-```
